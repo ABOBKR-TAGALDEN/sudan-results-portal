@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Statistics — Sudan National Results Portal</title>
+<link rel="icon" href="assets/images/republic-emblem.png">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<script src="assets/js/tailwind-config.js"></script>
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/data.js"></script>
+</head>
+<body data-page-title="stats.pageTitle" class="text-on-surface dark:text-inverse-on-surface min-h-screen flex flex-col">
+<div id="site-header"></div>
+
+<main id="main-content" class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg flex-grow w-full">
+  <div class="text-center mb-stack-lg fade-in">
+    <h1 class="font-headline-md text-headline-md mb-2" data-i18n="stats.title"></h1>
+    <p class="font-body-md text-body-md text-on-surface-variant dark:text-dark-on-surface-variant" data-i18n="stats.subtitle"></p>
+  </div>
+
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter mb-stack-lg">
+    <div class="bg-white dark:bg-dark-surface-container border border-outline-variant dark:border-dark-border rounded-md p-6 text-center">
+      <span class="font-label-sm text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant" data-i18n="stats.total"></span>
+      <p class="font-headline-md text-headline-md font-bold tabular-nums mt-1" id="kpi-total">0</p>
+    </div>
+    <div class="bg-white dark:bg-dark-surface-container border border-outline-variant dark:border-dark-border rounded-md p-6 text-center">
+      <span class="font-label-sm text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant" data-i18n="stats.passed"></span>
+      <p class="font-headline-md text-headline-md font-bold tabular-nums mt-1 text-secondary" id="kpi-passed">0</p>
+    </div>
+    <div class="bg-white dark:bg-dark-surface-container border border-outline-variant dark:border-dark-border rounded-md p-6 text-center">
+      <span class="font-label-sm text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant" data-i18n="stats.failed"></span>
+      <p class="font-headline-md text-headline-md font-bold tabular-nums mt-1 text-error" id="kpi-failed">0</p>
+    </div>
+    <div class="bg-white dark:bg-dark-surface-container border border-outline-variant dark:border-dark-border rounded-md p-6 text-center">
+      <span class="font-label-sm text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant" data-i18n="stats.passRate"></span>
+      <p class="font-headline-md text-headline-md font-bold tabular-nums mt-1" id="kpi-rate">0%</p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter mb-stack-lg">
+    <div class="bg-white dark:bg-dark-surface-container border border-outline-variant dark:border-dark-border rounded-md p-6">
+      <h3 class="font-headline-sm text-headline-sm mb-6" data-i18n="stats.byGender.title"></h3>
+      <div class="flex items-center justify-center gap-8">
+        <div class="text-center">
+          <span class="material-symbols-outlined !text-[36px] text-primary" aria-hidden="true">man</span>
+          <p class="font-headline-sm text-headline-sm font-bold tabular-nums" id="gender-male">0</p>
+          <p class="font-label-sm text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant" data-i18n="stats.male"></p>
+        </div>
+        <div class="w-32 h-32 pie-chart" id="gender-pie"></div>
+        <div class="text-center">
+          <span class="material-symbols-outlined !text-[36px] text-secondary" aria-hidden="true">woman</span>
+          <p class="font-headline-sm text-headline-sm font-bold tabular-nums" id="gender-female">0</p>
+          <p class="font-label-sm text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant" data-i18n="stats.female"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white dark:bg-dark-surface-container border border-outline-variant dark:border-dark-border rounded-md p-6 lg:col-span-2">
+      <h3 class="font-headline-sm text-headline-sm mb-6" data-i18n="stats.grades.title"></h3>
+      <div class="flex flex-col sm:flex-row items-center gap-8">
+        <div class="w-40 h-40 pie-chart shrink-0" id="grades-pie"></div>
+        <ul id="grades-legend" class="flex-grow w-full space-y-2"></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+    <div class="bg-white dark:bg-dark-surface-container border border-outline-variant dark:border-dark-border rounded-md p-6">
+      <h3 class="font-headline-sm text-headline-sm mb-6" data-i18n="stats.byState.title"></h3>
+      <div id="state-bars" class="space-y-4"></div>
+    </div>
+    <div class="bg-white dark:bg-dark-surface-container border border-outline-variant dark:border-dark-border rounded-md p-6">
+      <h3 class="font-headline-sm text-headline-sm mb-6" data-i18n="stats.bySubject.title"></h3>
+      <div id="subject-bars" class="space-y-4"></div>
+    </div>
+  </div>
+</main>
+
+<footer id="site-footer" class="bg-surface-container-high dark:bg-dark-surface-container border-t border-outline-variant dark:border-dark-border mt-auto"></footer>
+
+<script src="assets/js/components.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  snrpMountLayout("stats");
+
+  function renderKpis() {
+    snrpAnimateCount(document.getElementById("kpi-total"), SNRP_STATS.total);
+    snrpAnimateCount(document.getElementById("kpi-passed"), SNRP_STATS.passed);
+    snrpAnimateCount(document.getElementById("kpi-failed"), SNRP_STATS.failed);
+    const rate = Math.round((SNRP_STATS.passed / SNRP_STATS.total) * 1000) / 10;
+    snrpAnimateCount(document.getElementById("kpi-rate"), rate, { suffix: "%", decimals: 1 });
+    snrpAnimateCount(document.getElementById("gender-male"), SNRP_STATS.male);
+    snrpAnimateCount(document.getElementById("gender-female"), SNRP_STATS.female);
+  }
+
+  function renderGenderPie() {
+    const total = SNRP_STATS.male + SNRP_STATS.female;
+    const malePct = (SNRP_STATS.male / total) * 100;
+    document.getElementById("gender-pie").style.background =
+      `conic-gradient(#a70025 0% ${malePct}%, #006e27 ${malePct}% 100%)`;
+  }
+
+  function renderGradesPie() {
+    const lang = snrpGetLang();
+    let cursor = 0;
+    const stops = SNRP_STATS.grades.map((g) => {
+      const start = cursor;
+      cursor += g.pct;
+      return `${g.color} ${start}% ${cursor}%`;
+    });
+    document.getElementById("grades-pie").style.background = `conic-gradient(${stops.join(", ")})`;
+    document.getElementById("grades-legend").innerHTML = SNRP_STATS.grades.map((g) => `
+      <li class="flex items-center gap-3">
+        <span class="w-3 h-3 rounded-full shrink-0" style="background:${g.color}"></span>
+        <span class="font-body-md text-body-md flex-grow">${g.key[lang]}</span>
+        <span class="font-label-md text-label-md font-bold tabular-nums">${g.pct}%</span>
+      </li>`).join("");
+  }
+
+  function renderBars() {
+    const lang = snrpGetLang();
+    document.getElementById("state-bars").innerHTML = SNRP_STATS.byState.map((row) => `
+      <div>
+        <div class="flex justify-between mb-1 font-label-md text-label-md">
+          <span>${row.state[lang]}</span>
+          <span class="font-bold tabular-nums">${row.rate}%</span>
+        </div>
+        <div class="bar-track h-2.5"><div class="bar-fill bg-secondary" style="width:${row.rate}%"></div></div>
+      </div>`).join("");
+
+    document.getElementById("subject-bars").innerHTML = SNRP_STATS.bySubject.map((row) => `
+      <div>
+        <div class="flex justify-between mb-1 font-label-md text-label-md">
+          <span>${row.subject[lang]}</span>
+          <span class="font-bold tabular-nums">${row.avg}/100</span>
+        </div>
+        <div class="bar-track h-2.5"><div class="bar-fill bg-primary" style="width:${row.avg}%"></div></div>
+      </div>`).join("");
+  }
+
+  function renderAll() {
+    renderKpis();
+    renderGenderPie();
+    renderGradesPie();
+    renderBars();
+  }
+
+  renderAll();
+  document.addEventListener("snrp:langchange", () => { renderGradesPie(); renderBars(); });
+</script>
+</body>
+</html>

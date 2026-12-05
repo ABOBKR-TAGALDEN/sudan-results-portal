@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Result — Sudan National Results Portal</title>
+<link rel="icon" href="assets/images/republic-emblem.png">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<script src="assets/js/tailwind-config.js"></script>
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/result-generator.js"></script>
+</head>
+<body data-page-title="result.pageTitle" class="text-on-surface dark:text-inverse-on-surface min-h-screen flex flex-col">
+<div id="site-header" class="no-print"></div>
+
+<main id="main-content" class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg flex-grow w-full">
+  <div class="flex flex-wrap gap-4 justify-between items-center mb-stack-md no-print">
+    <nav class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant dark:text-dark-on-surface-variant" aria-label="Breadcrumb">
+      <a href="index.html" data-i18n="breadcrumb.home"></a>
+      <span class="material-symbols-outlined dir-flip text-[16px]" aria-hidden="true">chevron_left</span>
+      <a href="search.html" data-i18n="breadcrumb.search"></a>
+      <span class="material-symbols-outlined dir-flip text-[16px]" aria-hidden="true">chevron_left</span>
+      <span class="text-primary dark:text-primary-fixed-dim font-bold" data-i18n="breadcrumb.result"></span>
+    </nav>
+    <button class="flex items-center gap-2 px-4 py-2 border border-outline dark:border-dark-border rounded-md font-label-md text-label-md text-on-surface-variant dark:text-dark-on-surface-variant hover:bg-surface-container dark:hover:bg-dark-surface-container transition-all" onclick="window.print()">
+      <span class="material-symbols-outlined" aria-hidden="true">print</span>
+      <span data-i18n="result.print"></span>
+    </button>
+  </div>
+
+  <div id="result-content"></div>
+
+  <div id="not-found" class="hidden bg-white dark:bg-dark-surface-container border border-outline-variant dark:border-dark-border rounded-md p-12 text-center">
+    <span class="material-symbols-outlined !text-[64px] text-error mb-4" aria-hidden="true">search_off</span>
+    <h2 class="font-headline-md text-headline-md mb-2" data-i18n="result.notFound.title"></h2>
+    <p class="font-body-md text-body-md text-on-surface-variant dark:text-dark-on-surface-variant max-w-md mx-auto mb-6" data-i18n="result.notFound.desc"></p>
+    <a href="search.html" class="inline-flex items-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-md font-bold">
+      <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
+      <span data-i18n="result.newSearch"></span>
+    </a>
+  </div>
+</main>
+
+<footer id="site-footer" class="bg-surface-container-high dark:bg-dark-surface-container border-t border-outline-variant dark:border-dark-border mt-auto no-print"></footer>
+
+<script src="assets/js/components.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  snrpMountLayout("search");
+
+  const params = new URLSearchParams(window.location.search);
+  const query = {
+    seat: params.get("seat") || "",
+    name: params.get("name") || "",
+    national: params.get("national") || "",
+    state: params.get("state") || "",
+    year: params.get("year") || "2026"
+  };
+  const isNotFound = query.seat === "00000000" || query.national === "0000000000";
+
+  function renderResult() {
+    const lang = snrpGetLang();
+    const container = document.getElementById("result-content");
+    const notFoundEl = document.getElementById("not-found");
+
+    if (isNotFound) {
+      container.innerHTML = "";
+      notFoundEl.classList.remove("hidden");
+      return;
+    }
+    notFoundEl.classList.add("hidden");
+
+    const r = snrpGenerateResult(query);
+    const isPass = r.status === "pass";
+    const statusColor = isPass ? "bg-secondary" : "bg-error";
+    const statusLabel = isPass ? snrpT("result.pass") : snrpT("result.fail");
+
+    const subjectRows = r.subjects.map((s) => {
+      const toneClass = s.grade.tone === "pass"
+        ? "bg-secondary/10 text-secondary"
+        : s.grade.tone === "warn"
+        ? "bg-tertiary-container/20 text-on-tertiary-container"
+        : "bg-error-container text-on-error-container";
+      return `
+      <tr>
+        <td class="p-4 font-body-md text-body-md font-bold">${s.name[lang]}</td>
+        <td class="p-4 font-headline-sm text-headline-sm font-bold text-center tabular-nums">${s.score}</td>
+        <td class="p-4 font-body-md text-body-md text-center tabular-nums">${s.max}</td>
+        <td class="p-4 text-center"><span class="${toneClass} px-3 py-1 rounded-xl font-label-md text-label-md font-bold">${s.grade[lang]}</span></td>
+      </tr>`;
+    }).join("");
+
+    container.innerHTML = `
+    <div class="certificate-card relative bg-white rounded-sm shadow-[0_12px_48px_rgba(0,0,0,0.08)] border border-[#d4af37]/30 overflow-hidden mb-stack-lg fade-in">
+      <div class="certificate-watermark absolute inset-0 flex items-center justify-center">
+        <img class="w-1/2 opacity-40" src="assets/images/republic-emblem.png" alt="">
+      </div>
+
+      <div class="relative z-10 ${statusColor} px-8 py-6 flex flex-col md:flex-row justify-between items-center text-white gap-4">
+        <div class="flex flex-col md:flex-row items-center gap-4 md:gap-6 w-full md:w-auto text-center md:text-start">
+          <div class="bg-white/20 px-6 py-2 rounded-full border border-white/30">
+            <span class="font-headline-sm text-headline-sm font-bold tracking-widest">${statusLabel}</span>
+          </div>
+          <div>
+            <h2 class="font-headline-md text-headline-md font-bold">${r.name[lang]}</h2>
+            <p class="font-label-md text-label-md opacity-80" data-i18n="result.certTitle"></p>
+          </div>
+        </div>
+        <div class="flex flex-col items-center md:items-end">
+          <span class="font-label-sm text-label-sm uppercase opacity-70" data-i18n="result.seatLabel"></span>
+          <span class="font-headline-sm text-headline-sm font-bold tabular-nums">${r.seat}</span>
+        </div>
+      </div>
+
+      <div class="p-6 md:p-8 relative z-10">
+        <div class="grid grid-cols-2 md:grid-cols-6 gap-stack-sm mb-stack-lg">
+          ${[
+            [snrpT("result.state"), r.state[lang]],
+            [snrpT("result.locality"), r.locality[lang]],
+            [snrpT("result.school"), r.school[lang]],
+            [snrpT("result.section"), r.section[lang]],
+            [snrpT("result.year"), r.year],
+            [snrpT("result.gender"), r.gender[lang]]
+          ].map(([label, value]) => `
+          <div class="bg-surface-container-low dark:bg-dark-surface-container-low p-3 rounded-md border border-outline-variant dark:border-dark-border flex flex-col items-center text-center">
+            <span class="font-label-sm text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">${label}</span>
+            <span class="font-body-md text-body-md font-bold">${value}</span>
+          </div>`).join("")}
+        </div>
+
+        <div class="overflow-x-auto mb-stack-lg border border-outline-variant dark:border-dark-border rounded-md">
+          <table class="w-full text-start border-collapse">
+            <thead>
+              <tr class="bg-surface-container-high dark:bg-dark-surface-container-high border-b border-outline-variant dark:border-dark-border">
+                <th class="p-4 font-label-md text-label-md text-on-surface-variant dark:text-dark-on-surface-variant text-start" data-i18n="result.table.subject"></th>
+                <th class="p-4 font-label-md text-label-md text-on-surface-variant dark:text-dark-on-surface-variant text-center" data-i18n="result.table.score"></th>
+                <th class="p-4 font-label-md text-label-md text-on-surface-variant dark:text-dark-on-surface-variant text-center" data-i18n="result.table.max"></th>
+                <th class="p-4 font-label-md text-label-md text-on-surface-variant dark:text-dark-on-surface-variant text-center" data-i18n="result.table.grade"></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant dark:divide-dark-border">${subjectRows}</tbody>
+          </table>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-stack-md mb-stack-lg">
+          <div class="bg-primary/5 p-6 rounded-lg border-2 border-primary/10 text-center">
+            <span class="block font-label-md text-label-md text-on-surface-variant dark:text-dark-on-surface-variant mb-2" data-i18n="result.summary.total"></span>
+            <span class="block font-display-lg text-display-lg font-bold text-primary tabular-nums">${r.total} <span class="text-headline-sm">/ ${r.maxTotal}</span></span>
+          </div>
+          <div class="bg-secondary/5 p-6 rounded-lg border-2 border-secondary/10 text-center">
+            <span class="block font-label-md text-label-md text-on-surface-variant dark:text-dark-on-surface-variant mb-2" data-i18n="result.summary.percentage"></span>
+            <span class="block font-display-lg text-display-lg font-bold text-secondary tabular-nums">${r.percentage}%</span>
+          </div>
+          <div class="bg-surface-container-high dark:bg-dark-surface-container-high p-6 rounded-lg border-2 border-outline-variant dark:border-dark-border text-center">
+            <span class="block font-label-md text-label-md text-on-surface-variant dark:text-dark-on-surface-variant mb-2" data-i18n="result.summary.overall"></span>
+            <span class="block font-display-lg text-display-lg font-bold">${r.overallGrade[lang]}</span>
+          </div>
+        </div>
+
+        ${isPass ? `
+        <div class="bg-surface-container dark:bg-dark-surface-container-high rounded-md p-4 flex flex-col md:flex-row justify-around items-center border border-outline-variant dark:border-dark-border gap-4">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-tertiary" aria-hidden="true">military_tech</span>
+            <span class="font-body-md text-body-md">${snrpT("result.rank.school")}: <span class="font-bold tabular-nums">${r.rankSchool}</span></span>
+          </div>
+          <div class="h-4 w-px bg-outline-variant dark:bg-dark-border hidden md:block"></div>
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-tertiary" aria-hidden="true">stars</span>
+            <span class="font-body-md text-body-md">${snrpT("result.rank.state")}: <span class="font-bold tabular-nums">${r.rankState}</span></span>
+          </div>
+          <div class="h-4 w-px bg-outline-variant dark:bg-dark-border hidden md:block"></div>
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-tertiary" aria-hidden="true">emoji_events</span>
+            <span class="font-body-md text-body-md">${snrpT("result.rank.national")}: <span class="font-bold tabular-nums">${r.rankNational}</span></span>
+          </div>
+        </div>` : ""}
+      </div>
+
+      <div class="bg-surface-container-low dark:bg-dark-surface-container-low p-6 md:p-8 border-t border-outline-variant dark:border-dark-border flex flex-col md:flex-row justify-between items-start md:items-center gap-stack-lg relative z-10">
+        <div class="flex flex-col gap-4 w-full md:w-auto">
+          <div class="flex flex-wrap gap-3 no-print">
+            <button class="bg-primary text-on-primary px-6 py-3 rounded-md font-label-md text-label-md font-bold flex items-center gap-2 hover:bg-primary-container transition-all shadow-md">
+              <span class="material-symbols-outlined" aria-hidden="true">save</span>
+              <span data-i18n="result.action.save"></span>
+            </button>
+            <button onclick="window.print()" class="bg-surface-container-highest dark:bg-dark-surface-container-high text-on-surface dark:text-inverse-on-surface px-6 py-3 rounded-md font-label-md text-label-md font-bold flex items-center gap-2 hover:bg-surface-dim transition-all">
+              <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+              <span data-i18n="result.action.pdf"></span>
+            </button>
+            <button class="bg-surface-container-highest dark:bg-dark-surface-container-high text-on-surface dark:text-inverse-on-surface px-6 py-3 rounded-md font-label-md text-label-md font-bold flex items-center gap-2 hover:bg-surface-dim transition-all">
+              <span class="material-symbols-outlined" aria-hidden="true">share</span>
+              <span data-i18n="result.action.share"></span>
+            </button>
+          </div>
+          <p class="font-label-sm text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant max-w-md">
+            <span class="font-bold text-error" data-i18n="result.disclaimerLabel"></span>
+            <span data-i18n="result.disclaimer"></span>
+          </p>
+        </div>
+        <div class="flex flex-col items-center gap-2 bg-white p-4 rounded-md border border-outline-variant self-center md:self-auto">
+          <div class="w-28 h-28 grid grid-cols-5 grid-rows-5 gap-0.5 p-2 bg-white" aria-hidden="true">
+            ${Array.from({ length: 25 }).map((_, i) => `<span class="${(i * 7 + r.seat.length) % 3 === 0 ? "bg-on-surface" : "bg-transparent"}"></span>`).join("")}
+          </div>
+          <span class="font-label-sm text-label-sm font-bold tabular-nums text-on-surface-variant" title="${snrpT("result.verification")}">${r.verification}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-stack-md no-print">
+      <div class="bg-white dark:bg-dark-surface-container p-6 rounded-md shadow-sm border border-outline-variant dark:border-dark-border flex flex-col gap-4">
+        <div class="flex items-center gap-3 text-secondary">
+          <span class="material-symbols-outlined" aria-hidden="true">trending_up</span>
+          <h3 class="font-headline-sm text-headline-sm" data-i18n="result.analysis.title"></h3>
+        </div>
+        <p class="font-body-md text-body-md text-on-surface-variant dark:text-dark-on-surface-variant leading-relaxed" data-i18n="result.analysis.desc"></p>
+        <a class="text-primary dark:text-primary-fixed-dim font-label-md text-label-md font-bold flex items-center gap-1 mt-auto" href="statistics.html">
+          <span data-i18n="result.analysis.cta"></span>
+          <span class="material-symbols-outlined dir-flip text-[18px]" aria-hidden="true">arrow_back</span>
+        </a>
+      </div>
+      <div class="bg-white dark:bg-dark-surface-container p-6 rounded-md shadow-sm border border-outline-variant dark:border-dark-border flex flex-col gap-4">
+        <div class="flex items-center gap-3 text-tertiary">
+          <span class="material-symbols-outlined" aria-hidden="true">school</span>
+          <h3 class="font-headline-sm text-headline-sm" data-i18n="result.admission.title"></h3>
+        </div>
+        <p class="font-body-md text-body-md text-on-surface-variant dark:text-dark-on-surface-variant leading-relaxed">${isPass ? snrpT("result.admission.descPass") : snrpT("result.admission.descFail")}</p>
+        <a class="text-primary dark:text-primary-fixed-dim font-label-md text-label-md font-bold flex items-center gap-1 mt-auto" href="inquiries.html">
+          <span data-i18n="result.admission.cta"></span>
+          <span class="material-symbols-outlined dir-flip text-[18px]" aria-hidden="true">arrow_back</span>
+        </a>
+      </div>
+      <div class="bg-primary text-on-primary p-6 rounded-md shadow-lg flex flex-col gap-4">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined" aria-hidden="true">verified</span>
+          <h3 class="font-headline-sm text-headline-sm" data-i18n="result.verify.title"></h3>
+        </div>
+        <p class="font-body-md text-body-md opacity-90 leading-relaxed" data-i18n="result.verify.desc"></p>
+        <button class="bg-white text-primary px-4 py-2 rounded-md font-label-md text-label-md font-bold self-start mt-auto" data-i18n="result.verify.cta"></button>
+      </div>
+    </div>`;
+
+    snrpApplyTranslations(container);
+  }
+
+  renderResult();
+  document.addEventListener("snrp:langchange", renderResult);
+</script>
+</body>
+</html>

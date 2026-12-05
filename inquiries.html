@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inquiries — Sudan National Results Portal</title>
+<link rel="icon" href="assets/images/republic-emblem.png">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<script src="assets/js/tailwind-config.js"></script>
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/data.js"></script>
+</head>
+<body data-page-title="inq.pageTitle" class="text-on-surface dark:text-inverse-on-surface min-h-screen flex flex-col">
+<div id="site-header"></div>
+
+<main id="main-content" class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg flex-grow w-full">
+  <div class="text-center mb-stack-lg fade-in">
+    <h1 class="font-headline-md text-headline-md mb-2" data-i18n="inq.title"></h1>
+    <p class="font-body-md text-body-md text-on-surface-variant dark:text-dark-on-surface-variant" data-i18n="inq.subtitle"></p>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-5 gap-gutter items-start">
+    <section class="lg:col-span-3 bg-white dark:bg-dark-surface-container border border-outline-variant dark:border-dark-border rounded-md p-6 md:p-8">
+      <h2 class="font-headline-sm text-headline-sm mb-6 flex items-center gap-3">
+        <span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim" aria-hidden="true">quiz</span>
+        <span data-i18n="inq.faq.title"></span>
+      </h2>
+      <div id="faq-list" class="divide-y divide-outline-variant dark:divide-dark-border"></div>
+    </section>
+
+    <section class="lg:col-span-2 flex flex-col gap-gutter">
+      <div class="bg-white dark:bg-dark-surface-container border border-outline-variant dark:border-dark-border rounded-md p-6 md:p-8">
+        <h2 class="font-headline-sm text-headline-sm mb-6" data-i18n="inq.contact.title"></h2>
+        <form id="contact-form" class="space-y-4" novalidate>
+          <div>
+            <label class="block font-label-md text-label-md mb-2" for="c-name" data-i18n="inq.contact.name"></label>
+            <input id="c-name" required class="w-full p-3 rounded-md border border-outline-variant dark:border-dark-border bg-surface dark:bg-dark-surface-container-low focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all" type="text">
+          </div>
+          <div>
+            <label class="block font-label-md text-label-md mb-2" for="c-email" data-i18n="inq.contact.email"></label>
+            <input id="c-email" required class="w-full p-3 rounded-md border border-outline-variant dark:border-dark-border bg-surface dark:bg-dark-surface-container-low focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all" type="email">
+          </div>
+          <div>
+            <label class="block font-label-md text-label-md mb-2" for="c-type" data-i18n="inq.contact.type"></label>
+            <select id="c-type" class="w-full p-3 rounded-md border border-outline-variant dark:border-dark-border bg-surface dark:bg-dark-surface-container-low focus:ring-2 focus:ring-primary/20 appearance-none">
+              <option value="general" data-i18n="inq.contact.type.general"></option>
+              <option value="review" data-i18n="inq.contact.type.review"></option>
+              <option value="technical" data-i18n="inq.contact.type.technical"></option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-label-md text-label-md mb-2" for="c-subject" data-i18n="inq.contact.subject"></label>
+            <input id="c-subject" required class="w-full p-3 rounded-md border border-outline-variant dark:border-dark-border bg-surface dark:bg-dark-surface-container-low focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all" type="text">
+          </div>
+          <div>
+            <label class="block font-label-md text-label-md mb-2" for="c-message" data-i18n="inq.contact.message"></label>
+            <textarea id="c-message" required rows="4" class="w-full p-3 rounded-md border border-outline-variant dark:border-dark-border bg-surface dark:bg-dark-surface-container-low focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all"></textarea>
+          </div>
+          <button type="submit" class="w-full bg-primary text-on-primary font-label-md text-label-md py-4 rounded-md hover:shadow-lg transition-all active:scale-[0.98]" data-i18n="inq.contact.submit"></button>
+          <p id="contact-success" class="hidden font-label-md text-label-md text-secondary bg-secondary/10 rounded-md p-3" data-i18n="inq.contact.success"></p>
+        </form>
+      </div>
+
+      <div class="bg-primary text-on-primary rounded-md p-6 md:p-8">
+        <h2 class="font-headline-sm text-headline-sm mb-6" data-i18n="inq.info.title"></h2>
+        <ul class="space-y-4">
+          <li class="flex items-start gap-3">
+            <span class="material-symbols-outlined" aria-hidden="true">mail</span>
+            <span data-i18n="inq.info.email"></span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="material-symbols-outlined" aria-hidden="true">call</span>
+            <span><span data-i18n="inq.info.hotline"></span>: 249-XXX-XXXXXX</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+            <span data-i18n="inq.info.address"></span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+            <span data-i18n="inq.info.hours"></span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer id="site-footer" class="bg-surface-container-high dark:bg-dark-surface-container border-t border-outline-variant dark:border-dark-border mt-auto"></footer>
+
+<script src="assets/js/components.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  snrpMountLayout("inquiries");
+
+  function renderFaq() {
+    const lang = snrpGetLang();
+    document.getElementById("faq-list").innerHTML = SNRP_FAQ.map((item, i) => `
+      <div class="py-3">
+        <button class="faq-toggle w-full flex items-center justify-between gap-4 text-start py-2" data-index="${i}" aria-expanded="false">
+          <span class="font-label-md text-label-md font-bold">${item.q[lang]}</span>
+          <span class="material-symbols-outlined faq-icon transition-transform shrink-0" aria-hidden="true">expand_more</span>
+        </button>
+        <div class="faq-answer hidden pt-2">
+          <p class="font-body-md text-body-md text-on-surface-variant dark:text-dark-on-surface-variant leading-relaxed">${item.a[lang]}</p>
+        </div>
+      </div>`).join("");
+
+    document.querySelectorAll(".faq-toggle").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const answer = btn.nextElementSibling;
+        const icon = btn.querySelector(".faq-icon");
+        const isOpen = !answer.classList.contains("hidden");
+        answer.classList.toggle("hidden", isOpen);
+        icon.style.transform = isOpen ? "rotate(0deg)" : "rotate(180deg)";
+        btn.setAttribute("aria-expanded", String(!isOpen));
+      });
+    });
+  }
+
+  renderFaq();
+  document.addEventListener("snrp:langchange", renderFaq);
+
+  document.getElementById("contact-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    document.getElementById("contact-success").classList.remove("hidden");
+    e.target.reset();
+  });
+</script>
+</body>
+</html>

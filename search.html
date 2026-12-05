@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Check Result — Sudan National Results Portal</title>
+<link rel="icon" href="assets/images/republic-emblem.png">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<script src="assets/js/tailwind-config.js"></script>
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/data.js"></script>
+</head>
+<body data-page-title="search.pageTitle" class="text-on-surface dark:text-inverse-on-surface min-h-screen flex flex-col">
+<div id="site-header"></div>
+
+<main id="main-content" class="flex-grow flex items-center justify-center py-stack-lg relative px-margin-mobile">
+  <div class="absolute inset-0 sand-pattern pointer-events-none" aria-hidden="true"></div>
+
+  <div class="w-full max-w-[720px] bg-white dark:bg-dark-surface-container rounded-md shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-outline-variant dark:border-dark-border overflow-hidden relative z-10 fade-in">
+    <div class="p-stack-lg text-center border-b border-outline-variant dark:border-dark-border">
+      <h2 class="font-headline-md text-headline-md mb-2" data-i18n="search.title"></h2>
+      <div class="flex justify-center">
+        <span class="inline-flex items-center gap-2 px-3 py-1 bg-primary-fixed text-on-primary-fixed-variant rounded-xl font-label-md text-label-md border border-outline-variant" data-i18n="search.examChip"></span>
+      </div>
+    </div>
+
+    <div class="flex border-b border-outline-variant dark:border-dark-border" role="tablist">
+      <button class="flex-1 py-4 font-label-md text-label-md transition-all text-on-surface-variant dark:text-dark-on-surface-variant border-b-2 border-transparent tab-active" id="tab-seat" role="tab" aria-selected="true" data-i18n="search.tab.seat"></button>
+      <button class="flex-1 py-4 font-label-md text-label-md transition-all text-on-surface-variant dark:text-dark-on-surface-variant border-b-2 border-transparent hover:bg-surface-container-low dark:hover:bg-dark-surface-container-high" id="tab-name" role="tab" aria-selected="false" data-i18n="search.tab.name"></button>
+      <button class="flex-1 py-4 font-label-md text-label-md transition-all text-on-surface-variant dark:text-dark-on-surface-variant border-b-2 border-transparent hover:bg-surface-container-low dark:hover:bg-dark-surface-container-high" id="tab-national" role="tab" aria-selected="false" data-i18n="search.tab.national"></button>
+    </div>
+
+    <form class="p-stack-lg min-h-[320px]" id="search-form" novalidate>
+      <div class="space-y-stack-md" id="form-seat">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+          <div class="space-y-2 col-span-1 md:col-span-2">
+            <label class="font-label-md text-label-md text-on-surface-variant dark:text-dark-on-surface-variant" for="input-seat" data-i18n="search.seat.label"></label>
+            <input class="w-full p-4 rounded-md border border-outline-variant dark:border-dark-border bg-surface dark:bg-dark-surface-container-low font-body-md text-body-md focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-center tracking-widest" id="input-seat" maxlength="8" inputmode="numeric" data-i18n-placeholder="search.seat.placeholder" type="text">
+            <p class="hidden font-label-sm text-label-sm text-error" id="error-seat" data-i18n="search.error.seat"></p>
+          </div>
+          <div class="space-y-2">
+            <label class="font-label-md text-label-md text-on-surface-variant dark:text-dark-on-surface-variant" for="select-state" data-i18n="search.state.label"></label>
+            <select class="w-full p-4 rounded-md border border-outline-variant dark:border-dark-border bg-surface dark:bg-dark-surface-container-low font-body-md text-body-md focus:ring-2 focus:ring-primary/20 appearance-none" id="select-state"></select>
+          </div>
+          <div class="space-y-2">
+            <label class="font-label-md text-label-md text-on-surface-variant dark:text-dark-on-surface-variant" for="select-year" data-i18n="search.year.label"></label>
+            <select class="w-full p-4 rounded-md border border-outline-variant dark:border-dark-border bg-surface dark:bg-dark-surface-container-low font-body-md text-body-md focus:ring-2 focus:ring-primary/20 appearance-none" id="select-year">
+              <option value="2026">2026</option>
+              <option value="2025">2025</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-stack-md hidden" id="form-name">
+        <div class="space-y-2">
+          <label class="font-label-md text-label-md text-on-surface-variant dark:text-dark-on-surface-variant" for="input-name" data-i18n="search.name.label"></label>
+          <input class="w-full p-4 rounded-md border border-outline-variant dark:border-dark-border bg-surface dark:bg-dark-surface-container-low font-body-md text-body-md focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all" id="input-name" data-i18n-placeholder="search.name.placeholder" type="text">
+          <p class="hidden font-label-sm text-label-sm text-error" id="error-name" data-i18n="search.error.name"></p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+          <div class="space-y-2">
+            <label class="font-label-md text-label-md text-on-surface-variant dark:text-dark-on-surface-variant" for="select-state-2" data-i18n="search.state.label"></label>
+            <select class="w-full p-4 rounded-md border border-outline-variant dark:border-dark-border bg-surface dark:bg-dark-surface-container-low font-body-md text-body-md focus:ring-2 focus:ring-primary/20 appearance-none" id="select-state-2"></select>
+          </div>
+          <div class="space-y-2">
+            <label class="font-label-md text-label-md text-on-surface-variant dark:text-dark-on-surface-variant" for="select-year-2" data-i18n="search.year.label"></label>
+            <select class="w-full p-4 rounded-md border border-outline-variant dark:border-dark-border bg-surface dark:bg-dark-surface-container-low font-body-md text-body-md focus:ring-2 focus:ring-primary/20 appearance-none" id="select-year-2">
+              <option value="2026">2026</option>
+              <option value="2025">2025</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-stack-md hidden" id="form-national">
+        <div class="space-y-2">
+          <label class="font-label-md text-label-md text-on-surface-variant dark:text-dark-on-surface-variant" for="input-national" data-i18n="search.national.label"></label>
+          <input class="w-full p-4 rounded-md border border-outline-variant dark:border-dark-border bg-surface dark:bg-dark-surface-container-low font-body-md text-body-md focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-center" id="input-national" placeholder="1-000-0000000-0" type="text">
+          <p class="font-label-sm text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant text-center opacity-70" data-i18n="search.national.hint"></p>
+          <p class="hidden font-label-sm text-label-sm text-error text-center" id="error-national" data-i18n="search.error.national"></p>
+        </div>
+      </div>
+
+      <div class="mt-8 p-4 bg-surface-container-low dark:bg-dark-surface-container-low rounded-md border border-outline-variant dark:border-dark-border flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button type="button" class="w-6 h-6 border-2 border-outline rounded flex items-center justify-center cursor-pointer hover:border-primary transition-colors bg-white shrink-0" id="captcha-box" aria-pressed="false">
+            <span class="material-symbols-outlined text-primary scale-0 transition-transform text-[18px]" id="check-icon" aria-hidden="true">check</span>
+          </button>
+          <span class="font-body-md text-body-md" data-i18n="search.captcha"></span>
+        </div>
+        <span class="material-symbols-outlined text-on-surface-variant dark:text-dark-on-surface-variant opacity-50" aria-hidden="true">verified_user</span>
+      </div>
+      <p class="hidden font-label-sm text-label-sm text-error mt-2" id="error-captcha" data-i18n="search.error.captcha"></p>
+
+      <div class="mt-8 space-y-4">
+        <button class="w-full bg-primary text-on-primary h-14 rounded-md font-headline-sm text-headline-sm flex items-center justify-center gap-3 shadow-md hover:bg-on-primary-fixed-variant transition-all active:scale-[0.98]" id="submit-btn" type="submit">
+          <span class="material-symbols-outlined" id="btn-icon" aria-hidden="true">search</span>
+          <span id="btn-text" data-i18n="search.submit"></span>
+          <div class="loading-spinner hidden" id="btn-spinner"></div>
+        </button>
+        <p class="font-label-md text-label-md text-on-surface-variant dark:text-dark-on-surface-variant text-center opacity-70">
+          <span data-i18n="search.help"></span>
+          <a class="text-primary dark:text-primary-fixed-dim underline decoration-dotted" href="inquiries.html" data-i18n="search.help.guide"></a>
+          <span data-i18n="search.help.or"></span>
+          <a class="text-primary dark:text-primary-fixed-dim underline decoration-dotted" href="inquiries.html" data-i18n="search.help.contact"></a>.
+        </p>
+      </div>
+    </form>
+  </div>
+</main>
+
+<footer id="site-footer" class="bg-surface-container-high dark:bg-dark-surface-container border-t border-outline-variant dark:border-dark-border mt-auto"></footer>
+
+<script src="assets/js/components.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  snrpMountLayout("search");
+
+  const tabs = ["seat", "name", "national"];
+  function switchTab(tab) {
+    tabs.forEach((t) => {
+      document.getElementById("form-" + t).classList.toggle("hidden", t !== tab);
+      const btn = document.getElementById("tab-" + t);
+      btn.classList.toggle("tab-active", t === tab);
+      btn.setAttribute("aria-selected", String(t === tab));
+    });
+  }
+  tabs.forEach((t) => document.getElementById("tab-" + t).addEventListener("click", () => switchTab(t)));
+
+  function populateStates() {
+    const lang = snrpGetLang();
+    ["select-state", "select-state-2"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const current = el.value;
+      el.innerHTML = `<option value="">${snrpT("search.state.placeholder")}</option>` +
+        SNRP_STATES.map((s) => `<option value="${s.id}">${s[lang]}</option>`).join("");
+      if (current) el.value = current;
+    });
+  }
+  populateStates();
+  document.addEventListener("snrp:langchange", populateStates);
+
+  const captchaBox = document.getElementById("captcha-box");
+  const checkIcon = document.getElementById("check-icon");
+  let captchaChecked = false;
+  captchaBox.addEventListener("click", () => {
+    captchaChecked = !captchaChecked;
+    checkIcon.classList.toggle("scale-0", !captchaChecked);
+    checkIcon.classList.toggle("scale-100", captchaChecked);
+    captchaBox.setAttribute("aria-pressed", String(captchaChecked));
+  });
+
+  function showError(id, show) {
+    document.getElementById(id).classList.toggle("hidden", !show);
+  }
+
+  document.getElementById("search-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const activeTab = tabs.find((t) => document.getElementById("tab-" + t).classList.contains("tab-active"));
+    let valid = true;
+    let params = new URLSearchParams();
+
+    showError("error-seat", false);
+    showError("error-name", false);
+    showError("error-national", false);
+    showError("error-captcha", false);
+
+    if (activeTab === "seat") {
+      const seat = document.getElementById("input-seat").value.trim();
+      if (!/^\d{6,8}$/.test(seat)) { showError("error-seat", true); valid = false; }
+      params.set("seat", seat);
+      params.set("state", document.getElementById("select-state").value);
+      params.set("year", document.getElementById("select-year").value);
+    } else if (activeTab === "name") {
+      const name = document.getElementById("input-name").value.trim();
+      if (name.split(/\s+/).length < 2) { showError("error-name", true); valid = false; }
+      params.set("name", name);
+      params.set("state", document.getElementById("select-state-2").value);
+      params.set("year", document.getElementById("select-year-2").value);
+    } else {
+      const national = document.getElementById("input-national").value.trim();
+      if (national.length < 6) { showError("error-national", true); valid = false; }
+      params.set("national", national);
+    }
+
+    if (!captchaChecked) { showError("error-captcha", true); valid = false; }
+    if (!valid) return;
+
+    const btn = document.getElementById("submit-btn");
+    const icon = document.getElementById("btn-icon");
+    const text = document.getElementById("btn-text");
+    const spinner = document.getElementById("btn-spinner");
+    btn.disabled = true;
+    icon.classList.add("hidden");
+    text.textContent = snrpT("search.loading");
+    spinner.classList.remove("hidden");
+
+    setTimeout(() => {
+      window.location.href = "result.html?" + params.toString();
+    }, 900);
+  });
+</script>
+</body>
+</html>

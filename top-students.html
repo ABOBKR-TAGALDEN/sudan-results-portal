@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Top Students — Sudan National Results Portal</title>
+<link rel="icon" href="assets/images/republic-emblem.png">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<script src="assets/js/tailwind-config.js"></script>
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/data.js"></script>
+</head>
+<body data-page-title="top.pageTitle" class="text-on-surface dark:text-inverse-on-surface min-h-screen flex flex-col">
+<div id="site-header"></div>
+
+<main id="main-content" class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg flex-grow w-full">
+  <div class="text-center mb-stack-lg fade-in">
+    <span class="material-symbols-outlined !text-[48px] text-tertiary" aria-hidden="true">emoji_events</span>
+    <h1 class="font-headline-md text-headline-md mt-2 mb-2" data-i18n="top.title"></h1>
+    <p class="font-body-md text-body-md text-on-surface-variant dark:text-dark-on-surface-variant" data-i18n="top.subtitle"></p>
+  </div>
+
+  <div class="flex justify-end mb-stack-md">
+    <select id="state-filter" class="p-3 rounded-md border border-outline-variant dark:border-dark-border bg-surface dark:bg-dark-surface-container-low font-body-md text-body-md focus:ring-2 focus:ring-primary/20 appearance-none min-w-[200px]"></select>
+  </div>
+
+  <div class="bg-white dark:bg-dark-surface-container rounded-md border border-outline-variant dark:border-dark-border overflow-hidden fade-in">
+    <div class="overflow-x-auto">
+      <table class="w-full text-start border-collapse min-w-[720px]">
+        <thead>
+          <tr class="bg-surface-container-high dark:bg-dark-surface-container-high border-b border-outline-variant dark:border-dark-border">
+            <th class="p-4 font-label-md text-label-md text-on-surface-variant dark:text-dark-on-surface-variant text-center" data-i18n="top.table.rank"></th>
+            <th class="p-4 font-label-md text-label-md text-on-surface-variant dark:text-dark-on-surface-variant text-start" data-i18n="top.table.name"></th>
+            <th class="p-4 font-label-md text-label-md text-on-surface-variant dark:text-dark-on-surface-variant text-center" data-i18n="top.table.seat"></th>
+            <th class="p-4 font-label-md text-label-md text-on-surface-variant dark:text-dark-on-surface-variant text-start" data-i18n="top.table.school"></th>
+            <th class="p-4 font-label-md text-label-md text-on-surface-variant dark:text-dark-on-surface-variant text-start" data-i18n="top.table.state"></th>
+            <th class="p-4 font-label-md text-label-md text-on-surface-variant dark:text-dark-on-surface-variant text-center" data-i18n="top.table.percentage"></th>
+          </tr>
+        </thead>
+        <tbody id="top-table-body" class="divide-y divide-outline-variant dark:divide-dark-border"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<footer id="site-footer" class="bg-surface-container-high dark:bg-dark-surface-container border-t border-outline-variant dark:border-dark-border mt-auto"></footer>
+
+<script src="assets/js/components.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  snrpMountLayout("top");
+
+  function populateFilter() {
+    const lang = snrpGetLang();
+    const el = document.getElementById("state-filter");
+    const current = el.value;
+    el.innerHTML = `<option value="">${snrpT("top.filter.all")}</option>` +
+      SNRP_STATES.map((s) => `<option value="${s.id}">${s[lang]}</option>`).join("");
+    el.value = current || "";
+  }
+
+  function renderTable() {
+    const lang = snrpGetLang();
+    const filter = document.getElementById("state-filter").value;
+    const medals = ["🥇", "🥈", "🥉"];
+    const rows = SNRP_TOP_STUDENTS.filter((s) => !filter || s.state.id === filter);
+    document.getElementById("top-table-body").innerHTML = rows.map((s) => `
+      <tr class="hover:bg-surface-container-low dark:hover:bg-dark-surface-container-high transition-colors">
+        <td class="p-4 text-center font-headline-sm text-headline-sm">${medals[s.rank - 1] || s.rank}</td>
+        <td class="p-4 font-body-md text-body-md font-bold">${s.name[lang]}</td>
+        <td class="p-4 text-center font-body-md text-body-md tabular-nums">${s.seat}</td>
+        <td class="p-4 font-body-md text-body-md">${s.school[lang]}</td>
+        <td class="p-4 font-body-md text-body-md">${s.state[lang]}</td>
+        <td class="p-4 text-center font-headline-sm text-headline-sm font-bold text-secondary tabular-nums">${s.percentage}%</td>
+      </tr>`).join("");
+  }
+
+  populateFilter();
+  renderTable();
+  document.getElementById("state-filter").addEventListener("change", renderTable);
+  document.addEventListener("snrp:langchange", () => { populateFilter(); renderTable(); });
+</script>
+</body>
+</html>

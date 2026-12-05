@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sudan National Results Portal</title>
+<meta name="description" content="Official national portal for Secondary and Basic Certificate examination results in the Republic of Sudan.">
+<link rel="icon" href="assets/images/republic-emblem.png">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<script src="assets/js/tailwind-config.js"></script>
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/data.js"></script>
+</head>
+<body data-page-title="home.pageTitle" class="text-on-surface dark:text-inverse-on-surface min-h-screen flex flex-col">
+<div id="site-header"></div>
+
+<main id="main-content" class="relative overflow-hidden flex-grow">
+  <div class="absolute inset-0 z-0 flex items-start justify-center national-watermark pt-20" aria-hidden="true">
+    <img alt="" class="w-[520px] md:w-[800px]" src="assets/images/republic-emblem.png">
+  </div>
+
+  <section class="relative z-10 pt-stack-lg pb-stack-lg px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+    <div class="text-center mb-stack-lg fade-in">
+      <h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface dark:text-inverse-on-surface mb-stack-md leading-tight" data-i18n="home.hero.title"></h2>
+      <p class="font-body-lg text-body-lg text-on-surface-variant dark:text-dark-on-surface-variant max-w-2xl mx-auto" data-i18n="home.hero.subtitle"></p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter mb-stack-lg">
+      <a href="search.html?cert=secondary" class="group bg-white dark:bg-dark-surface-container border-2 border-outline-variant dark:border-dark-border rounded-md p-8 transition-all duration-300 hover:border-primary hover:shadow-lg cursor-pointer relative overflow-hidden">
+        <div class="flex justify-between items-start mb-6">
+          <div class="w-16 h-16 bg-primary-fixed rounded-md flex items-center justify-center text-primary transition-transform group-hover:scale-110">
+            <span class="material-symbols-outlined !text-[40px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">school</span>
+          </div>
+          <span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-xl font-label-sm text-label-sm flex items-center gap-1">
+            <span class="w-2 h-2 bg-secondary rounded-full animate-pulse"></span>
+            <span data-i18n="home.badge.available"></span>
+          </span>
+        </div>
+        <h3 class="font-headline-md text-headline-md mb-2 group-hover:text-primary transition-colors" data-i18n="home.cardA.title"></h3>
+        <p class="font-body-md text-body-md text-on-surface-variant dark:text-dark-on-surface-variant" data-i18n="home.cardA.desc"></p>
+        <div class="mt-8 flex items-center text-primary dark:text-primary-fixed-dim font-bold gap-2">
+          <span data-i18n="home.cardCta"></span>
+          <span class="material-symbols-outlined dir-flip" aria-hidden="true">arrow_back</span>
+        </div>
+      </a>
+
+      <a href="search.html?cert=basic" class="group bg-white dark:bg-dark-surface-container border-2 border-outline-variant dark:border-dark-border rounded-md p-8 transition-all duration-300 hover:border-primary hover:shadow-lg cursor-pointer relative overflow-hidden">
+        <div class="flex justify-between items-start mb-6">
+          <div class="w-16 h-16 bg-primary-fixed rounded-md flex items-center justify-center text-primary transition-transform group-hover:scale-110">
+            <span class="material-symbols-outlined !text-[40px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">menu_book</span>
+          </div>
+          <span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-xl font-label-sm text-label-sm flex items-center gap-1">
+            <span class="w-2 h-2 bg-secondary rounded-full animate-pulse"></span>
+            <span data-i18n="home.badge.available"></span>
+          </span>
+        </div>
+        <h3 class="font-headline-md text-headline-md mb-2 group-hover:text-primary transition-colors" data-i18n="home.cardB.title"></h3>
+        <p class="font-body-md text-body-md text-on-surface-variant dark:text-dark-on-surface-variant" data-i18n="home.cardB.desc"></p>
+        <div class="mt-8 flex items-center text-primary dark:text-primary-fixed-dim font-bold gap-2">
+          <span data-i18n="home.cardCta"></span>
+          <span class="material-symbols-outlined dir-flip" aria-hidden="true">arrow_back</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="bg-surface-container-high dark:bg-dark-surface-container-high rounded-md p-6 grid grid-cols-1 md:grid-cols-3 gap-8 text-center border border-outline-variant dark:border-dark-border">
+      <div class="flex flex-col gap-1">
+        <span class="font-label-sm text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant" data-i18n="home.stats.total"></span>
+        <span class="font-headline-sm text-headline-sm text-on-surface dark:text-inverse-on-surface tabular-nums" id="stat-total">0</span>
+      </div>
+      <div class="flex flex-col gap-1 border-y md:border-y-0 md:border-x border-outline-variant dark:border-dark-border py-4 md:py-0">
+        <span class="font-label-sm text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant" data-i18n="home.stats.pass"></span>
+        <span class="font-headline-sm text-headline-sm text-secondary tabular-nums" id="stat-pass">0%</span>
+      </div>
+      <div class="flex flex-col gap-1">
+        <span class="font-label-sm text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant" data-i18n="home.stats.updated"></span>
+        <span class="font-headline-sm text-headline-sm text-on-surface dark:text-inverse-on-surface tabular-nums" id="stat-updated">--:--</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative z-10 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+      <div class="md:col-span-2 bg-white dark:bg-dark-surface-container p-8 rounded-md border border-outline-variant dark:border-dark-border">
+        <div class="flex items-center gap-4 mb-6">
+          <span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim" aria-hidden="true">info</span>
+          <h4 class="font-headline-sm text-headline-sm" data-i18n="home.guide.title"></h4>
+        </div>
+        <ul class="space-y-4">
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-surface-container-highest dark:bg-dark-surface-container-high flex items-center justify-center font-bold text-label-sm shrink-0">1</span>
+            <p class="font-body-md text-body-md" data-i18n="home.guide.step1"></p>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-surface-container-highest dark:bg-dark-surface-container-high flex items-center justify-center font-bold text-label-sm shrink-0">2</span>
+            <p class="font-body-md text-body-md" data-i18n="home.guide.step2"></p>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-surface-container-highest dark:bg-dark-surface-container-high flex items-center justify-center font-bold text-label-sm shrink-0">3</span>
+            <p class="font-body-md text-body-md" data-i18n="home.guide.step3"></p>
+          </li>
+        </ul>
+      </div>
+      <div class="bg-primary text-on-primary p-8 rounded-md flex flex-col justify-between overflow-hidden relative">
+        <div class="relative z-10">
+          <h4 class="font-headline-sm text-headline-sm mb-4" data-i18n="home.app.title"></h4>
+          <p class="font-body-md text-body-md opacity-90 mb-6" data-i18n="home.app.desc"></p>
+          <button class="bg-white text-primary px-6 py-2 rounded-md font-bold hover:scale-105 transition-transform w-full" data-i18n="home.app.cta"></button>
+        </div>
+        <span class="material-symbols-outlined absolute -bottom-10 end-[-2.5rem] !text-[160px] opacity-10" aria-hidden="true">smartphone</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative z-10 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+    <div class="lg:col-span-2 bg-white dark:bg-dark-surface-container rounded-md border border-outline-variant dark:border-dark-border p-8">
+      <div class="flex items-center justify-between mb-6">
+        <h4 class="font-headline-sm text-headline-sm" data-i18n="home.news.title"></h4>
+        <a href="news.html" class="text-primary dark:text-primary-fixed-dim font-label-md text-label-md font-bold flex items-center gap-1">
+          <span data-i18n="common.viewAll"></span>
+          <span class="material-symbols-outlined dir-flip text-[18px]" aria-hidden="true">arrow_back</span>
+        </a>
+      </div>
+      <div id="home-news-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+    </div>
+    <div class="bg-white dark:bg-dark-surface-container rounded-md border border-outline-variant dark:border-dark-border p-8">
+      <div class="flex items-center justify-between mb-6">
+        <h4 class="font-headline-sm text-headline-sm" data-i18n="home.top.title"></h4>
+        <a href="top-students.html" class="text-primary dark:text-primary-fixed-dim font-label-md text-label-md font-bold flex items-center gap-1">
+          <span data-i18n="common.viewAll"></span>
+          <span class="material-symbols-outlined dir-flip text-[18px]" aria-hidden="true">arrow_back</span>
+        </a>
+      </div>
+      <ol id="home-top-list" class="space-y-3"></ol>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer" class="bg-surface-container-high dark:bg-dark-surface-container border-t border-outline-variant dark:border-dark-border mt-auto"></footer>
+
+<script src="assets/js/components.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  snrpMountLayout("home");
+
+  function updateClock() {
+    document.getElementById("stat-updated").textContent = new Date().toLocaleTimeString(snrpGetLang() === "ar" ? "ar-EG-u-nu-latn" : "en-US", { hour: "2-digit", minute: "2-digit" });
+  }
+
+  function renderHomeStats() {
+    snrpAnimateCount(document.getElementById("stat-total"), 612430, { duration: 1400 });
+    snrpAnimateCount(document.getElementById("stat-pass"), 71.4, { duration: 1400, suffix: "%", decimals: 1 });
+    updateClock();
+  }
+
+  function renderHomeNews() {
+    const lang = snrpGetLang();
+    const list = document.getElementById("home-news-list");
+    list.innerHTML = SNRP_NEWS.slice(0, 4).map((item) => `
+      <a href="news.html" class="block p-4 rounded-md border border-outline-variant dark:border-dark-border hover:border-primary transition-colors bento-card bg-surface dark:bg-dark-surface-container-low">
+        <span class="inline-block px-2 py-0.5 rounded-full bg-primary/10 text-primary dark:text-primary-fixed-dim font-label-sm text-label-sm mb-2">${item.tag[lang]}</span>
+        <h5 class="font-label-md text-label-md font-bold mb-1 leading-snug">${item.title[lang]}</h5>
+        <span class="font-label-sm text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">${new Date(item.date).toLocaleDateString(lang === "ar" ? "ar-EG-u-nu-latn" : "en-US", { year: "numeric", month: "short", day: "numeric" })}</span>
+      </a>`).join("");
+  }
+
+  function renderHomeTop() {
+    const lang = snrpGetLang();
+    const list = document.getElementById("home-top-list");
+    const medals = ["🥇", "🥈", "🥉"];
+    list.innerHTML = SNRP_TOP_STUDENTS.slice(0, 5).map((s) => `
+      <li class="flex items-center gap-3 p-2 rounded-md hover:bg-surface-container dark:hover:bg-dark-surface-container-high transition-colors">
+        <span class="w-8 text-center font-headline-sm text-headline-sm">${medals[s.rank - 1] || s.rank}</span>
+        <div class="flex-grow min-w-0">
+          <p class="font-label-md text-label-md font-bold truncate">${s.name[lang]}</p>
+          <p class="font-label-sm text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant truncate">${s.state[lang]}</p>
+        </div>
+        <span class="font-label-md text-label-md font-bold text-secondary tabular-nums shrink-0">${s.percentage}%</span>
+      </li>`).join("");
+  }
+
+  renderHomeStats();
+  renderHomeNews();
+  renderHomeTop();
+  document.addEventListener("snrp:langchange", () => { updateClock(); renderHomeNews(); renderHomeTop(); });
+</script>
+</body>
+</html>
